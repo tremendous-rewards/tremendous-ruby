@@ -14,9 +14,16 @@ jobs:
     # ANTHROPIC_API_KEY. Keep it here, never in repository-wide secrets.
     environment: update-sdk
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app-token
+        with:
+          client-id: ${{ vars.SDK_AUTOMATION_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_AUTOMATION_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -47,6 +54,9 @@ jobs:
 
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          # Runs triggered by GITHUB_TOKEN pushes wait for manual approval,
+          # which blocks the required tests-passed check.
+          token: ${{ steps.app-token.outputs.token }}
           title: "chore: regenerate SDK"
           body: ${{ steps.describe.outputs.body }}
           branch: automated/update-sdk
