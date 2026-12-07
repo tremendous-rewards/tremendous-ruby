@@ -24,7 +24,7 @@ module Tremendous
     # The email associated with the user in your systems.
     attr_accessor :external_email
 
-    # The role ID to assign to the member within the organization. Only applicable when the connected organization is already linked to an existing Tremendous organization. 
+    # Role ID to assign within the organization. Required when the connected organization is already linked to a Tremendous organization, and the customer's authorization must include the `team_management` scope. Omit this field when the connected organization is not linked yet. 
     attr_accessor :role
 
     # Attribute mapping from ruby-style variable name to JSON key.
