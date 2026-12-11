@@ -353,7 +353,7 @@ module Tremendous
     end
 
     # Create connected organization member
-    # Create a connected organization member.  When the connected organization is already linked to a Tremendous organization, `role` is required and the customer's authorization must include the `team_management` scope. 
+    # Create a connected organization member. 
     # @param create_connected_organization_member_request [CreateConnectedOrganizationMemberRequest] Connected organization member to create
     # @param [Hash] opts the optional parameters
     # @return [CreateConnectedOrganizationMember200Response]
@@ -363,7 +363,7 @@ module Tremendous
     end
 
     # Create connected organization member
-    # Create a connected organization member.  When the connected organization is already linked to a Tremendous organization, &#x60;role&#x60; is required and the customer&#39;s authorization must include the &#x60;team_management&#x60; scope. 
+    # Create a connected organization member. 
     # @param create_connected_organization_member_request [CreateConnectedOrganizationMemberRequest] Connected organization member to create
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateConnectedOrganizationMember200Response, Integer, Hash)>] CreateConnectedOrganizationMember200Response data, response status code and response headers
