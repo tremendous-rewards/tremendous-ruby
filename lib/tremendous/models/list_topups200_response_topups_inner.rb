@@ -30,7 +30,7 @@ module Tremendous
     # ID of the funding_source object used for this topup.
     attr_accessor :funding_source_id
 
-    # Status of the topup  <table>   <thead>     <tr>       <th>Status</th>       <th>Description</th>     </tr>   </thead>   <tbody>     <tr>       <td><code>created</code></td>       <td>The topup is processing (and may be under review).</td>     </tr>     <tr>       <td><code>partially_credited</code></td>       <td>Some funds have been credited to the balance. The remainder will be credited by <code>expected_settlement_at</code>.</td>     </tr>     <tr>       <td><code>fully_credited</code></td>       <td>All funds have been added to the balance.</td>     </tr>     <tr>       <td><code>reversed</code></td>       <td>The topup was credited, but then reversed due to a chargeback or ACH return.</td>     </tr>     <tr>       <td><code>rejected</code></td>       <td>The topup was rejected by an admin.</td>     </tr>   </tbody> </table> 
+    # Status of the topup  <table>   <thead>     <tr>       <th>Status</th>       <th>Description</th>     </tr>   </thead>   <tbody>     <tr>       <td><code>created</code></td>       <td>The topup is processing (and may be under review).</td>     </tr>     <tr>       <td><code>partially_credited</code></td>       <td>Some funds have been credited to the balance. The remainder will be credited by <code>expected_settlement_at</code>.</td>     </tr>     <tr>       <td><code>fully_credited</code></td>       <td>All funds have been added to the balance.</td>     </tr>     <tr>       <td><code>reversed</code></td>       <td>The topup was credited, but then reversed due to a chargeback or ACH return.</td>     </tr>     <tr>       <td><code>failed</code></td>       <td>The topup failed before any funds were credited to the balance, for example a declined credit card charge. Declines are final and aren't charged again. To try again, create a new topup with a new idempotency key.</td>     </tr>     <tr>       <td><code>rejected</code></td>       <td>The topup was rejected by an admin.</td>     </tr>   </tbody> </table> 
     attr_accessor :status
 
     # Timestamp indicating when the topup object was created (when the request was made).
@@ -42,16 +42,22 @@ module Tremendous
     # Timestamp indicating when the topup was rejected.
     attr_accessor :rejected_at
 
-    # Timestamp indicating when the topup was reversed.
+    # Timestamp indicating when the topup was reversed. Until February 14, 2027, it's also set on `failed` topups.
     attr_accessor :reversed_at
 
-    # A sentence explaining why the topup was reversed.
+    # A sentence explaining why the topup was reversed. Until February 14, 2027, it's also set on `failed` topups.
     attr_accessor :reversed_reason
+
+    # Timestamp indicating when the topup failed without crediting any funds to the balance.
+    attr_accessor :failed_at
+
+    # A sentence explaining why the topup failed.
+    attr_accessor :failed_reason
 
     # Idempotency key to prevent duplicate requests.
     attr_accessor :idempotency_key
 
-    # Amount credited to the balance immediately. Equals `amount` for non-ACH topups or ACH debits fully within instant funding limits. Can be 0 if nothing was credited instantly.
+    # Amount credited to the balance immediately. For ACH topups held for settlement, it's the portion credited right away. For other topups it equals `amount`, and stays that way if the topup is later `reversed`. 0 for `failed` and `rejected` topups, since nothing was credited.
     attr_accessor :instant_credit_amount
 
     # Amount that will be available once the settlement period elapses. 0 if nothing is settling.
@@ -74,6 +80,8 @@ module Tremendous
         :'rejected_at' => :'rejected_at',
         :'reversed_at' => :'reversed_at',
         :'reversed_reason' => :'reversed_reason',
+        :'failed_at' => :'failed_at',
+        :'failed_reason' => :'failed_reason',
         :'idempotency_key' => :'idempotency_key',
         :'instant_credit_amount' => :'instant_credit_amount',
         :'settled_amount' => :'settled_amount',
@@ -105,6 +113,8 @@ module Tremendous
         :'rejected_at' => :'Time',
         :'reversed_at' => :'Time',
         :'reversed_reason' => :'String',
+        :'failed_at' => :'Time',
+        :'failed_reason' => :'String',
         :'idempotency_key' => :'String',
         :'instant_credit_amount' => :'Float',
         :'settled_amount' => :'Float',
@@ -119,6 +129,8 @@ module Tremendous
         :'rejected_at',
         :'reversed_at',
         :'reversed_reason',
+        :'failed_at',
+        :'failed_reason',
         :'idempotency_key',
         :'expected_settlement_at'
       ])
@@ -184,6 +196,14 @@ module Tremendous
         self.reversed_reason = attributes[:'reversed_reason']
       end
 
+      if attributes.key?(:'failed_at')
+        self.failed_at = attributes[:'failed_at']
+      end
+
+      if attributes.key?(:'failed_reason')
+        self.failed_reason = attributes[:'failed_reason']
+      end
+
       if attributes.key?(:'idempotency_key')
         self.idempotency_key = attributes[:'idempotency_key']
       end
@@ -232,6 +252,8 @@ module Tremendous
           rejected_at == o.rejected_at &&
           reversed_at == o.reversed_at &&
           reversed_reason == o.reversed_reason &&
+          failed_at == o.failed_at &&
+          failed_reason == o.failed_reason &&
           idempotency_key == o.idempotency_key &&
           instant_credit_amount == o.instant_credit_amount &&
           settled_amount == o.settled_amount &&
@@ -247,7 +269,7 @@ module Tremendous
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, amount, currency_code, processing_fee, funding_source_id, status, created_at, fully_credited_at, rejected_at, reversed_at, reversed_reason, idempotency_key, instant_credit_amount, settled_amount, expected_settlement_at].hash
+      [id, amount, currency_code, processing_fee, funding_source_id, status, created_at, fully_credited_at, rejected_at, reversed_at, reversed_reason, failed_at, failed_reason, idempotency_key, instant_credit_amount, settled_amount, expected_settlement_at].hash
     end
 
     # Builds the object from hash
