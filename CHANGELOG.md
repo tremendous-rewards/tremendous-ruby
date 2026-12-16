@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.2.0](https://github.com/tremendous-rewards/tremendous-ruby/compare/tremendous_ruby/v7.1.0...tremendous_ruby/v7.2.0) (2026-12-16)
+
+
+### Features
+
+* add `failed_at` and `failed_reason` to topups ([c89dad8](https://github.com/tremendous-rewards/tremendous-ruby/commit/c89dad83cddf88f9ea81771c31b1e0c439c7a953))
+* add `failed` status to topup `status` enum ([c89dad8](https://github.com/tremendous-rewards/tremendous-ruby/commit/c89dad83cddf88f9ea81771c31b1e0c439c7a953))
+
 ## [7.1.0](https://github.com/tremendous-rewards/tremendous-ruby/compare/tremendous_ruby/v7.0.0...tremendous_ruby/v7.1.0) (2026-11-25)
 
 
