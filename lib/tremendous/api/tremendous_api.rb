@@ -1627,7 +1627,7 @@ module Tremendous
     end
 
     # Generate a reward URL
-    # Generate a redemption link for the reward identified by the `id` in the URL 
+    # Generate a redemption link for the reward identified by the `id` in the URL.  Each organization can generate up to 10 links per day. Further requests fail with a `429` error until the limit resets at 00:00 UTC. [Learn more](https://developers.tremendous.com/docs/rate-limiting#daily-limit-on-generating-reward-links) 
     # @param id [String] ID of the reward
     # @param [Hash] opts the optional parameters
     # @return [GenerateRewardLink200Response]
@@ -1637,7 +1637,7 @@ module Tremendous
     end
 
     # Generate a reward URL
-    # Generate a redemption link for the reward identified by the &#x60;id&#x60; in the URL 
+    # Generate a redemption link for the reward identified by the &#x60;id&#x60; in the URL.  Each organization can generate up to 10 links per day. Further requests fail with a &#x60;429&#x60; error until the limit resets at 00:00 UTC. [Learn more](https://developers.tremendous.com/docs/rate-limiting#daily-limit-on-generating-reward-links) 
     # @param id [String] ID of the reward
     # @param [Hash] opts the optional parameters
     # @return [Array<(GenerateRewardLink200Response, Integer, Hash)>] GenerateRewardLink200Response data, response status code and response headers
